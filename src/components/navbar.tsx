@@ -38,7 +38,7 @@ export function Navbar() {
           <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground transform group-hover:rotate-12 transition-transform">
             <Cpu size={24} />
           </div>
-          <span className="text-xl font-bold tracking-tight">MOOMIN SARTAJ</span>
+          <span className="text-xl font-bold tracking-tight uppercase">Portfolio</span>
         </Link>
 
         {/* Desktop Nav */}

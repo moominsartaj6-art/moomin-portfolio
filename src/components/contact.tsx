@@ -44,7 +44,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Email me at</p>
-                  <p className="font-semibold">moomin.sartaj@example.com</p>
+                  <p className="font-semibold">your.email@example.com</p>
                 </div>
               </div>
 
@@ -54,7 +54,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Call/WhatsApp</p>
-                  <p className="font-semibold">+1 (555) 000-0000</p>
+                  <p className="font-semibold">+1 (000) 000-0000</p>
                 </div>
               </div>
 
@@ -64,7 +64,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Located in</p>
-                  <p className="font-semibold">Silicon Valley, CA (Available Globally)</p>
+                  <p className="font-semibold">City, Country (Available Globally)</p>
                 </div>
               </div>
             </div>
@@ -96,11 +96,11 @@ export function Contact() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Full Name</Label>
-                      <Input id="name" placeholder="John Doe" required className="bg-background/50" />
+                      <Input id="name" placeholder="Your Name" required className="bg-background/50" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email Address</Label>
-                      <Input id="email" type="email" placeholder="john@example.com" required className="bg-background/50" />
+                      <Input id="email" type="email" placeholder="email@example.com" required className="bg-background/50" />
                     </div>
                   </div>
 
@@ -138,7 +138,7 @@ export function Contact() {
                   <div className="flex items-start space-x-3 pt-2">
                     <Checkbox id="permission" required className="mt-1" />
                     <Label htmlFor="permission" className="text-xs text-muted-foreground leading-tight">
-                      I authorize Moomin Sartaj to process my data to proceed with this inquiry and contact me regarding my project requirements.
+                      I authorize processing of my data to proceed with this inquiry and contact me regarding my project requirements.
                     </Label>
                   </div>
 

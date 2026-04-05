@@ -25,8 +25,8 @@ export function Hero() {
             </h1>
             
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              I'm Moomin Sartaj, a dedicated full-stack developer specializing in building high-performance 
-              Android applications, responsive websites, and robust software solutions.
+              I am a dedicated full-stack developer specializing in building high-performance 
+              applications, responsive websites, and robust software solutions.
             </p>
             
             <div className="flex flex-wrap gap-4 pt-2">
@@ -47,7 +47,7 @@ export function Hero() {
               </div>
               <div className="flex flex-col">
                 <span className="text-3xl font-bold">12+</span>
-                <span className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Clients Worldwide</span>
+                <span className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Happy Clients</span>
               </div>
             </div>
           </div>

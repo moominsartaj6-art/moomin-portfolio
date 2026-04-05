@@ -18,16 +18,16 @@ export function AboutMe() {
     setLoading(true);
     try {
       const result = await generateAboutMeDescription({
-        name: "Moomin Sartaj",
+        name: "Professional Developer",
         role: "Full-stack Engineer",
-        specialties: ["Android Development", "Web Development", "UI/UX Design", "Software Architecture"],
+        specialties: ["App Development", "Web Development", "UI/UX Design", "Software Architecture"],
         technologies: ["NextJS", "Firebase", "Genkit", "Tailwind CSS", "React Native"],
         yearsOfExperience: 5,
         goals: "To build intuitive and impactful digital products that define the next generation of technology."
       });
       setDescription(result.aboutMeParagraph);
     } catch (error) {
-      setDescription("Moomin Sartaj is a passionate Full-stack Engineer with over 5 years of experience in creating cutting-edge digital experiences. Specializing in high-performance Android apps and responsive web platforms, he combines technical mastery with creative UI/UX design to deliver results that exceed expectations.");
+      setDescription("I am a passionate Full-stack Engineer with over 5 years of experience in creating cutting-edge digital experiences. Specializing in high-performance apps and responsive web platforms, I combine technical mastery with creative UI/UX design to deliver results that exceed expectations.");
     } finally {
       setLoading(false);
     }
@@ -47,7 +47,7 @@ export function AboutMe() {
               {profileImg?.imageUrl ? (
                 <Image
                   src={profileImg.imageUrl}
-                  alt={profileImg.description || "Moomin Sartaj"}
+                  alt={profileImg.description || "Profile Portrait"}
                   fill
                   className="object-cover transform group-hover:scale-105 transition-transform duration-700"
                   data-ai-hint={profileImg.imageHint}
@@ -92,8 +92,8 @@ export function AboutMe() {
             <div className="grid grid-cols-2 gap-8 pt-8 border-t border-border/50">
               {[
                 { label: "Location", value: "Global / Remote" },
-                { label: "Education", value: "Comp. Science B.S." },
-                { label: "Language", value: "English, Professional" },
+                { label: "Education", value: "Computer Science" },
+                { label: "Language", value: "English, Proficient" },
                 { label: "Freelance", value: "Available" }
               ].map((item) => (
                 <div key={item.label} className="space-y-1">

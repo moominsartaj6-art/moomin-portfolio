@@ -3,8 +3,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Moomin Sartaj | Portfolio',
-  description: 'Professional Portfolio of Moomin Sartaj - App & Web Developer',
+  title: 'Professional Portfolio',
+  description: 'Showcasing expertise in App & Web Development',
 };
 
 export default function RootLayout({

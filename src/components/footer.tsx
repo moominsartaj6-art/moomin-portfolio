@@ -17,7 +17,7 @@ export function Footer() {
               <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground transform group-hover:rotate-12 transition-transform">
                 <Cpu size={24} />
               </div>
-              <span className="text-xl font-bold tracking-tight">MOOMIN SARTAJ</span>
+              <span className="text-xl font-bold tracking-tight uppercase">Portfolio</span>
             </Link>
             <p className="text-muted-foreground max-w-md">
               Crafting premium digital experiences through innovation, code, and user-centric design. 
@@ -42,7 +42,7 @@ export function Footer() {
           <div>
             <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Quick Links</h4>
             <ul className="space-y-4 text-sm">
-              <li><Link href="#about" className="text-muted-foreground hover:text-foreground transition-colors">About Me</Link></li>
+              <li><Link href="#about" className="text-muted-foreground hover:text-foreground transition-colors">About</Link></li>
               <li><Link href="#services" className="text-muted-foreground hover:text-foreground transition-colors">Services</Link></li>
               <li><Link href="#portfolio" className="text-muted-foreground hover:text-foreground transition-colors">Portfolio</Link></li>
               <li><Link href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</Link></li>
@@ -52,9 +52,9 @@ export function Footer() {
           <div>
             <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Services</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
-              <li>Android App Design</li>
-              <li>SaaS Development</li>
-              <li>Cloud Architecture</li>
+              <li>App Development</li>
+              <li>Web Development</li>
+              <li>Software Solutions</li>
               <li>UI/UX Strategy</li>
             </ul>
           </div>
@@ -62,7 +62,7 @@ export function Footer() {
 
         <div className="pt-12 border-t border-border flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} Moomin Sartaj Portfolio. All rights reserved.
+            &copy; {currentYear} Developer Portfolio. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             Developed with <Heart size={14} className="text-red-500 fill-red-500" /> for the future.
