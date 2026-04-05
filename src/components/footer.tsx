@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Instagram, Cpu, Heart } from "lucide-react";
+import { Github, Linkedin, Twitter, Instagram, Cpu, Heart, Phone, MapPin } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -23,6 +23,16 @@ export function Footer() {
               Crafting premium digital experiences through innovation, code, and user-centric design. 
               Always pushing the boundaries of what's possible in the digital realm.
             </p>
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Phone size={14} className="text-primary" />
+                <span>+91 8491010049</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <MapPin size={14} className="text-primary" />
+                <span>Kulgam</span>
+              </div>
+            </div>
             <div className="flex gap-4">
               <Link href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-white transition-all">
                 <Github size={18} />
@@ -50,12 +60,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Services</h4>
+            <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Internal</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
-              <li>App Development</li>
-              <li>Web Development</li>
-              <li>Software Solutions</li>
-              <li>UI/UX Strategy</li>
+              <li><Link href="/admin" className="hover:text-primary transition-colors">Admin Login</Link></li>
             </ul>
           </div>
         </div>
