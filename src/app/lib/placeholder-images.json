@@ -3,39 +3,39 @@
   "placeholderImages": [
     {
       "id": "hero-landscape",
-      "description": "A powerful high-end computer setup with multi-monitor display and neon lighting",
-      "imageUrl": "https://picsum.photos/seed/pc-setup/1200/600",
-      "imageHint": "gaming pc setup"
+      "description": "Ultra-modern professional developer workstation with triple monitor setup and ambient cyan lighting",
+      "imageUrl": "https://picsum.photos/seed/dev-setup/1200/600",
+      "imageHint": "developer workstation"
     },
     {
       "id": "profile",
-      "description": "Software developer working at a computer station",
-      "imageUrl": "https://picsum.photos/seed/programmer-desk/800/800",
-      "imageHint": "programmer desk"
+      "description": "Professional software engineer working in a high-tech dark environment",
+      "imageUrl": "https://picsum.photos/seed/coder-dark/800/800",
+      "imageHint": "coder profile"
     },
     {
       "id": "project-1",
-      "description": "Close up of high-performance computer hardware and circuit boards",
-      "imageUrl": "https://picsum.photos/seed/hardware1/800/600",
-      "imageHint": "computer hardware"
+      "description": "High-density server room with glowing blue network status lights",
+      "imageUrl": "https://picsum.photos/seed/datacenter/800/600",
+      "imageHint": "server room"
     },
     {
       "id": "project-2",
-      "description": "Server room with glowing data lights and network cables",
-      "imageUrl": "https://picsum.photos/seed/server-rack/800/600",
-      "imageHint": "server rack"
+      "description": "Close-up of clean source code on a high-resolution terminal screen",
+      "imageUrl": "https://picsum.photos/seed/code-screen/800/600",
+      "imageHint": "source code"
     },
     {
       "id": "project-3",
-      "description": "Coding screen with complex software architecture and terminal",
-      "imageUrl": "https://picsum.photos/seed/coding-screen/800/600",
-      "imageHint": "coding screen"
+      "description": "Intricate computer motherboard with illuminated circuits and cooling systems",
+      "imageUrl": "https://picsum.photos/seed/hardware-tech/800/600",
+      "imageHint": "computer hardware"
     },
     {
       "id": "project-4",
-      "description": "Modern workstation with minimalist computer peripherals",
-      "imageUrl": "https://picsum.photos/seed/workstation1/800/600",
-      "imageHint": "tech workstation"
+      "description": "Abstract visualization of cloud computing and global data networks",
+      "imageUrl": "https://picsum.photos/seed/cloud-data/800/600",
+      "imageHint": "cloud network"
     }
   ]
 }
