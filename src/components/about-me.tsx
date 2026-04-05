@@ -5,7 +5,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { generateAboutMeDescription } from "@/ai/flows/generate-about-me-description";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Loader2 } from "lucide-react";
+import { Sparkles, Loader2, User } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function AboutMe() {
@@ -53,8 +53,8 @@ export function AboutMe() {
                   data-ai-hint={profileImg.imageHint}
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-                  <Sparkles size={48} className="opacity-20" />
+                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-muted">
+                  <User size={64} className="opacity-20" />
                 </div>
               )}
             </div>

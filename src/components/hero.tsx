@@ -5,7 +5,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Image as ImageIcon } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Hero() {
@@ -52,7 +52,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-white/10 shadow-2xl animate-fade-in delay-300">
+          <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-white/10 shadow-2xl animate-fade-in delay-300 bg-muted">
             {heroImg?.imageUrl ? (
               <Image
                 src={heroImg.imageUrl}
@@ -64,7 +64,7 @@ export function Hero() {
               />
             ) : (
               <div className="absolute inset-0 bg-muted flex items-center justify-center">
-                <span className="text-muted-foreground">Hero Image</span>
+                <ImageIcon size={48} className="text-muted-foreground opacity-20" />
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
