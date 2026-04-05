@@ -17,11 +17,11 @@ export function Footer() {
               <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground transform group-hover:rotate-12 transition-transform">
                 <Cpu size={24} />
               </div>
-              <span className="text-xl font-bold tracking-tight uppercase">Portfolio</span>
+              <span className="text-xl font-bold tracking-tight uppercase">Moomin Sartaj</span>
             </Link>
             <p className="text-muted-foreground max-w-md">
               Crafting premium digital experiences through innovation, code, and user-centric design. 
-              Always pushing the boundaries of what's possible in the digital realm.
+              Specializing in high-performance software for the modern era.
             </p>
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -62,14 +62,14 @@ export function Footer() {
           <div>
             <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Internal</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
-              <li><Link href="/admin" className="hover:text-primary transition-colors">Admin Login</Link></li>
+              <li><Link href="/admin" className="hover:text-primary transition-colors">Admin Dashboard</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="pt-12 border-t border-border flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} Developer Portfolio. All rights reserved.
+            &copy; {currentYear} Moomin Sartaj. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             Developed with <Heart size={14} className="text-red-500 fill-red-500" /> for the future.

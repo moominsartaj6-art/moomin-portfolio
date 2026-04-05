@@ -21,7 +21,7 @@ export function Hero() {
         <div className="flex flex-col gap-10 animate-slide-up">
           <div className="space-y-6 max-w-4xl">
             <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-              Creating Excellence with <span className="gradient-text">Futuristic</span> Software
+              I'm <span className="gradient-text">Moomin Sartaj</span>, Creating Excellence with Futuristic Software
             </h1>
             
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
