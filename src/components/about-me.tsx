@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -26,7 +27,6 @@ export function AboutMe() {
       });
       setDescription(result.aboutMeParagraph);
     } catch (error) {
-      console.error("Error generating bio:", error);
       setDescription("Moomin Sartaj is a passionate Full-stack Engineer with over 5 years of experience in creating cutting-edge digital experiences. Specializing in high-performance Android apps and responsive web platforms, he combines technical mastery with creative UI/UX design to deliver results that exceed expectations.");
     } finally {
       setLoading(false);
@@ -38,7 +38,7 @@ export function AboutMe() {
   }, []);
 
   return (
-    <section id="about" className="py-24 bg-muted/30">
+    <section id="about" className="py-24 bg-muted/20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative group">
@@ -60,23 +60,23 @@ export function AboutMe() {
             </div>
           </div>
 
-          <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold">
+          <div className="space-y-8">
+            <h2 className="text-3xl md:text-5xl font-bold">
               Behind the <span className="text-primary">Code</span>
             </h2>
             
-            <div className="relative min-h-[150px] p-6 rounded-2xl bg-background border border-border/50 shadow-inner">
+            <div className="relative min-h-[150px] p-8 rounded-3xl bg-background border border-border/50 shadow-inner">
               {loading ? (
                 <div className="flex flex-col items-center justify-center h-full gap-4 text-muted-foreground py-12">
                   <Loader2 className="animate-spin text-primary" size={32} />
-                  <p className="animate-pulse">Crafting AI-powered bio...</p>
+                  <p className="animate-pulse font-medium">Crafting AI-powered bio...</p>
                 </div>
               ) : (
-                <div className="animate-fade-in">
-                  <div className="flex items-center gap-2 mb-4 text-xs font-semibold text-primary uppercase tracking-widest">
+                <div className="animate-fade-in space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest">
                     <Sparkles size={14} /> AI Optimized Professional Bio
                   </div>
-                  <p className="text-lg leading-relaxed text-muted-foreground italic">
+                  <p className="text-xl leading-relaxed text-muted-foreground italic font-medium">
                     "{description}"
                   </p>
                 </div>
@@ -84,21 +84,21 @@ export function AboutMe() {
             </div>
 
             <div className="flex gap-4">
-              <Button onClick={fetchDescription} variant="ghost" size="sm" className="text-xs hover:bg-primary/10 hover:text-primary transition-all rounded-full" disabled={loading}>
+              <Button onClick={fetchDescription} variant="outline" size="sm" className="rounded-full px-6 border-primary/20 hover:bg-primary/5" disabled={loading}>
                 <Sparkles size={14} className="mr-2" /> Regenerate Bio
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 gap-6 pt-6">
+            <div className="grid grid-cols-2 gap-8 pt-8 border-t border-border/50">
               {[
                 { label: "Location", value: "Global / Remote" },
                 { label: "Education", value: "Comp. Science B.S." },
                 { label: "Language", value: "English, Professional" },
                 { label: "Freelance", value: "Available" }
               ].map((item) => (
-                <div key={item.label}>
-                  <p className="text-sm text-muted-foreground">{item.label}</p>
-                  <p className="font-semibold">{item.value}</p>
+                <div key={item.label} className="space-y-1">
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold">{item.label}</p>
+                  <p className="text-lg font-bold">{item.value}</p>
                 </div>
               ))}
             </div>

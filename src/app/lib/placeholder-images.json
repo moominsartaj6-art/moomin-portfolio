@@ -2,6 +2,12 @@
 {
   "placeholderImages": [
     {
+      "id": "hero-landscape",
+      "description": "Cinematic landscape of a person by the sea at sunrise",
+      "imageUrl": "https://picsum.photos/seed/hero-landscape/1200/600",
+      "imageHint": "landscape sunrise"
+    },
+    {
       "id": "profile",
       "description": "Professional portrait of Moomin Sartaj",
       "imageUrl": "https://picsum.photos/seed/moomin-profile/600/600",
