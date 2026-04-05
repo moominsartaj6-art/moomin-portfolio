@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Inbox, Calendar, User, Phone, MapPin } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { Button } from "@/components/ui/button";
 
 export default function AdminDashboard() {
   const { user, isUserLoading: isAuthLoading } = useUser();
