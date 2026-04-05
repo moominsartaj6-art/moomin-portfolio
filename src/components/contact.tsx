@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Mail, Phone, User, Loader2, CheckCircle2, Globe, MapPin } from "lucide-react";
+import { MessageSquare, Mail, Phone, User, Loader2, CheckCircle2, Globe, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -47,7 +47,7 @@ export function Contact() {
     // Save to Firestore backup
     addDocumentNonBlocking(requestsRef, newRequest);
     
-    // Construct WhatsApp message
+    // Construct WhatsApp message with the exact requested format
     const whatsappMessage = `Hello Moomin Sartaj,
 I have a project inquiry.
 
@@ -65,112 +65,118 @@ Message: ${clientMessage}`;
       window.open(whatsappUrl, '_blank');
       setLoading(false);
       setSubmitted(true);
-    }, 1500);
+    }, 1200);
   };
 
   return (
     <section id="contact" className="py-32 relative overflow-hidden code-bg">
-      <div className="absolute top-1/2 left-0 w-full h-full bg-primary/[0.02] -z-10" />
+      <div className="absolute top-1/2 left-0 w-full h-full bg-primary/[0.01] -z-10" />
       
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-20 items-start">
-          <div className="space-y-12">
-            <div className="space-y-6">
-              <div className="h-1 w-20 bg-primary rounded-full" />
-              <h2 className="text-5xl md:text-8xl font-bold leading-tight">
-                Initiate <span className="tech-gradient">Connection</span>
+        <div className="grid lg:grid-cols-2 gap-24 items-start">
+          <div className="space-y-12 animate-slide-up">
+            <div className="space-y-8">
+              <div className="h-1 w-24 bg-primary rounded-full shadow-[0_0_15px_rgba(0,242,255,0.5)]" />
+              <h2 className="text-6xl md:text-8xl font-bold leading-tight tracking-tighter">
+                Open <span className="tech-gradient">Channel</span>
               </h2>
-              <p className="text-muted-foreground text-xl leading-relaxed max-w-lg">
-                Ready to deploy your next high-impact software solution? Let's discuss your technical requirements.
+              <p className="text-muted-foreground text-2xl leading-relaxed max-w-lg font-medium">
+                Ready to deploy your next high-impact software solution? Let's establish a direct data link.
               </p>
             </div>
 
             <div className="grid gap-8">
-              <div className="flex items-center gap-6 p-8 rounded-[2rem] glass-card group hover:border-primary/30 transition-all">
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                  <MapPin size={32} />
+              <div className="flex items-center gap-8 p-10 rounded-[2.5rem] glass-card group hover:border-primary/40 transition-all duration-500">
+                <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-primary/20 transition-all">
+                  <MapPin size={40} />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-1">Headquarters</p>
-                  <p className="text-2xl font-bold">Kulgam</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-2">Base Station</p>
+                  <p className="text-3xl font-bold">Kulgam, Kashmir</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-6 p-8 rounded-[2rem] glass-card group hover:border-green-500/30 transition-all">
-                <div className="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-500 group-hover:scale-110 transition-transform">
-                  <Phone size={32} />
+              <div className="flex items-center gap-8 p-10 rounded-[2.5rem] glass-card group hover:border-green-500/40 transition-all duration-500">
+                <div className="w-20 h-20 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-500 group-hover:scale-110 group-hover:bg-green-500/20 transition-all">
+                  <Phone size={40} />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-500 mb-1">Direct Line</p>
-                  <p className="text-2xl font-bold">+91 8491010049</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-green-500 mb-2">Voice Protocol</p>
+                  <p className="text-3xl font-bold">+91 8491010049</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <Card className="glass-card border-none shadow-2xl rounded-[3rem] overflow-hidden">
-            <CardContent className="p-12">
+          <Card className="glass-card border-none shadow-2xl rounded-[3.5rem] overflow-hidden animate-fade-in">
+            <CardContent className="p-16">
               {submitted ? (
-                <div className="flex flex-col items-center justify-center py-20 text-center space-y-8 animate-fade-in">
-                  <div className="w-24 h-24 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center shadow-lg shadow-green-500/20">
-                    <CheckCircle2 size={56} />
+                <div className="flex flex-col items-center justify-center py-24 text-center space-y-10 animate-fade-in">
+                  <div className="w-28 h-28 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center shadow-2xl shadow-green-500/30">
+                    <CheckCircle2 size={64} />
                   </div>
-                  <div className="space-y-2">
-                    <h3 className="text-3xl font-bold">Redirecting to WhatsApp</h3>
-                    <p className="text-muted-foreground text-lg">
-                      Your inquiry has been compiled. Please click send in the WhatsApp window.
+                  <div className="space-y-4">
+                    <h3 className="text-4xl font-bold">Protocol Initiated</h3>
+                    <p className="text-muted-foreground text-xl max-w-sm">
+                      Redirecting to WhatsApp for final encryption and delivery.
                     </p>
                   </div>
-                  <Button onClick={() => setSubmitted(false)} variant="outline" className="rounded-full px-10 h-14 font-bold">
-                    New Inquiry
+                  <Button onClick={() => setSubmitted(false)} variant="outline" className="rounded-full px-12 h-16 font-bold text-lg border-primary/20 hover:bg-primary/5">
+                    New Transmission
                   </Button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-8">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
-                      <Label htmlFor="name" className="text-xs font-bold uppercase tracking-widest text-primary ml-1">Identity</Label>
+                <form onSubmit={handleSubmit} className="space-y-10">
+                  <div className="grid md:grid-cols-2 gap-10">
+                    <div className="space-y-4">
+                      <Label htmlFor="name" className="text-xs font-bold uppercase tracking-[0.2em] text-primary ml-1">Client Identity</Label>
                       <div className="relative">
-                        <Input id="name" name="name" placeholder="Full Name" required className="bg-white/[0.03] pl-12 h-16 rounded-2xl border-white/10 focus:border-primary/50 transition-all text-lg" />
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+                        <Input id="name" name="name" placeholder="Full Name" required className="bg-white/[0.03] pl-14 h-16 rounded-2xl border-white/5 focus:border-primary/50 transition-all text-lg font-medium" />
+                        <User className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground" size={24} />
                       </div>
                     </div>
 
-                    <div className="space-y-3">
-                      <Label htmlFor="phone" className="text-xs font-bold uppercase tracking-widest text-primary ml-1">Protocol (Phone)</Label>
+                    <div className="space-y-4">
+                      <Label htmlFor="phone" className="text-xs font-bold uppercase tracking-[0.2em] text-primary ml-1">Phone Protocol</Label>
                       <div className="relative">
-                        <Input id="phone" name="phone" type="tel" placeholder="+91 8491010049" required className="bg-white/[0.03] pl-12 h-16 rounded-2xl border-white/10 focus:border-primary/50 transition-all text-lg" />
-                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
-                      <Label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-primary ml-1">Data Channel (Email)</Label>
-                      <div className="relative">
-                        <Input id="email" name="email" type="email" placeholder="dev@example.com" required className="bg-white/[0.03] pl-12 h-16 rounded-2xl border-white/10 focus:border-primary/50 transition-all text-lg" />
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <Label htmlFor="village" className="text-xs font-bold uppercase tracking-widest text-primary ml-1">Zone (Village/Address)</Label>
-                      <div className="relative">
-                        <Input id="village" name="village" placeholder="Kulgam" required className="bg-white/[0.03] pl-12 h-16 rounded-2xl border-white/10 focus:border-primary/50 transition-all text-lg" />
-                        <Globe className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+                        <Input id="phone" name="phone" type="tel" placeholder="+91 84910..." required className="bg-white/[0.03] pl-14 h-16 rounded-2xl border-white/5 focus:border-primary/50 transition-all text-lg font-medium" />
+                        <Phone className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground" size={24} />
                       </div>
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    <Label htmlFor="message" className="text-xs font-bold uppercase tracking-widest text-primary ml-1">Encryption (Message)</Label>
-                    <Textarea id="message" name="message" placeholder="Describe your software project goals..." required className="bg-white/[0.03] min-h-[160px] rounded-3xl border-white/10 focus:border-primary/50 transition-all p-6 text-lg leading-relaxed" />
+                  <div className="grid md:grid-cols-2 gap-10">
+                    <div className="space-y-4">
+                      <Label htmlFor="email" className="text-xs font-bold uppercase tracking-[0.2em] text-primary ml-1">Data Node (Email)</Label>
+                      <div className="relative">
+                        <Input id="email" name="email" type="email" placeholder="dev@example.com" required className="bg-white/[0.03] pl-14 h-16 rounded-2xl border-white/5 focus:border-primary/50 transition-all text-lg font-medium" />
+                        <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground" size={24} />
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <Label htmlFor="village" className="text-xs font-bold uppercase tracking-[0.2em] text-primary ml-1">Zone (Village)</Label>
+                      <div className="relative">
+                        <Input id="village" name="village" placeholder="Kulgam" required className="bg-white/[0.03] pl-14 h-16 rounded-2xl border-white/5 focus:border-primary/50 transition-all text-lg font-medium" />
+                        <Globe className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground" size={24} />
+                      </div>
+                    </div>
                   </div>
 
-                  <Button type="submit" className="w-full rounded-2xl h-20 text-2xl font-bold gap-4 bg-primary hover:bg-primary/90 text-background transition-all shadow-2xl shadow-primary/20" disabled={loading}>
-                    {loading ? <Loader2 className="animate-spin" size={32} /> : <MessageSquare size={32} />}
-                    {loading ? "INITIALIZING..." : "EXECUTE REQUEST"}
+                  <div className="space-y-4">
+                    <Label htmlFor="message" className="text-xs font-bold uppercase tracking-[0.2em] text-primary ml-1">Project Payload</Label>
+                    <Textarea id="message" name="message" placeholder="Describe your software goals..." required className="bg-white/[0.03] min-h-[180px] rounded-[2.5rem] border-white/5 focus:border-primary/50 transition-all p-8 text-lg leading-relaxed font-medium" />
+                  </div>
+
+                  <Button type="submit" className="w-full rounded-2xl h-24 text-2xl font-black gap-5 bg-primary hover:bg-primary/90 text-background transition-all shadow-2xl shadow-primary/30 group" disabled={loading}>
+                    {loading ? (
+                      <Loader2 className="animate-spin" size={40} />
+                    ) : (
+                      <>
+                        <Send size={40} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
+                        EXECUTE LINK
+                      </>
+                    )}
                   </Button>
                 </form>
               )}

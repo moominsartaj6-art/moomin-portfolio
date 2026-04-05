@@ -5,26 +5,26 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
+    --background: 222 47% 2%;
     --foreground: 210 40% 98%;
-    --card: 222 47% 6%;
+    --card: 222 47% 4%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 47% 4%;
+    --popover: 222 47% 2%;
     --popover-foreground: 210 40% 98%;
     --primary: 180 100% 50%;
-    --primary-foreground: 222 47% 4%;
+    --primary-foreground: 222 47% 2%;
     --secondary: 210 100% 50%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 222 30% 12%;
+    --muted: 222 30% 10%;
     --muted-foreground: 215 20% 65%;
     --accent: 180 100% 50%;
-    --accent-foreground: 222 47% 4%;
+    --accent-foreground: 222 47% 2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
+    --border: 222 30% 15%;
+    --input: 222 30% 15%;
     --ring: 180 100% 50%;
-    --radius: 1.25rem;
+    --radius: 1.5rem;
   }
 }
 
@@ -42,7 +42,7 @@
 }
 
 .glass-card {
-  @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.4)];
+  @apply bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
 }
 
 .tech-gradient {
@@ -50,11 +50,11 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
+  animation: fadeIn 0.8s ease-out forwards;
 }
 
 .animate-slide-up {
-  animation: slideUp 1s ease-out forwards;
+  animation: slideUp 0.8s ease-out forwards;
 }
 
 @keyframes fadeIn {
@@ -63,20 +63,20 @@
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(40px); }
+  from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .scanline {
   width: 100%;
   height: 2px;
-  background: linear-gradient(to right, transparent, rgba(0, 255, 255, 0.2), transparent);
+  background: linear-gradient(to right, transparent, rgba(0, 255, 255, 0.1), transparent);
   position: absolute;
   top: 0;
   left: 0;
   z-index: 10;
   pointer-events: none;
-  animation: scanline 10s linear infinite;
+  animation: scanline 8s linear infinite;
 }
 
 @keyframes scanline {
@@ -85,6 +85,10 @@
 }
 
 .code-bg {
-  background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.05) 1px, transparent 0);
-  background-size: 32px 32px;
+  background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.03) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.glow-primary {
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
 }
