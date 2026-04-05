@@ -2,17 +2,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { generateAboutMeDescription } from "@/ai/flows/generate-about-me-description";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Loader2, Cpu, Smartphone, Terminal } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Sparkles, Loader2, Cpu, Smartphone, Terminal, User, ShieldCheck } from "lucide-react";
 
 export function AboutMe() {
   const [description, setDescription] = useState<string>("");
   const [loading, setLoading] = useState(true);
-
-  const profileImg = PlaceHolderImages.find(img => img.id === 'about-dev');
 
   const fetchDescription = async () => {
     setLoading(true);
@@ -43,20 +39,23 @@ export function AboutMe() {
         <div className="grid lg:grid-cols-2 gap-24 items-center">
           <div className="relative group">
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity" />
-            <div className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/10 bg-card shadow-2xl">
-              {profileImg?.imageUrl ? (
-                <Image
-                  src={profileImg.imageUrl}
-                  alt={profileImg.description}
-                  fill
-                  className="object-cover transform group-hover:scale-105 transition-transform duration-1000 grayscale-[0.3] group-hover:grayscale-0"
-                  data-ai-hint={profileImg.imageHint}
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Cpu size={80} className="text-primary opacity-10" />
-                </div>
-              )}
+            <div className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/10 bg-card/60 flex flex-col items-center justify-center shadow-2xl backdrop-blur-xl p-12">
+               {/* Stylized Avatar Character */}
+               <div className="relative">
+                  <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
+                  <div className="w-48 h-48 rounded-full border-4 border-primary/30 flex items-center justify-center bg-background/50 relative">
+                     <User size={80} className="text-primary" />
+                  </div>
+                  <div className="absolute -bottom-4 -right-4 bg-background border border-primary/20 p-4 rounded-2xl shadow-xl">
+                     <ShieldCheck size={32} className="text-primary" />
+                  </div>
+               </div>
+               <div className="mt-12 space-y-4 text-center">
+                  <div className="text-2xl font-bold tracking-tighter tech-gradient uppercase">Identity Verified</div>
+                  <div className="text-xs font-mono text-muted-foreground uppercase tracking-widest px-4 py-1 bg-white/5 rounded-full border border-white/5">
+                     UID: MOOMIN_SARTAJ_8491010049
+                  </div>
+               </div>
             </div>
           </div>
 

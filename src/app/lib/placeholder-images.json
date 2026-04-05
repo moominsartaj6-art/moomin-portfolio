@@ -1,41 +1,4 @@
 
 {
-  "placeholderImages": [
-    {
-      "id": "hero-laptop",
-      "description": "Premium ultra-wide developer workstation with a high-end laptop, mechanical keyboard, and vertical monitor displaying complex React code in a dark environment with cyan neon lighting",
-      "imageUrl": "https://picsum.photos/seed/tech-workstation-88/1200/800",
-      "imageHint": "coding workstation"
-    },
-    {
-      "id": "about-dev",
-      "description": "Cinematic close-up of a programmer's hands typing on a backlit mechanical keyboard with multiple monitors showing software architecture and data streams in the background",
-      "imageUrl": "https://picsum.photos/seed/pro-developer-22/800/800",
-      "imageHint": "programmer workspace"
-    },
-    {
-      "id": "project-android",
-      "description": "High-resolution screen showing an Android development environment with Kotlin code and a mobile app preview on a side-car device",
-      "imageUrl": "https://picsum.photos/seed/android-dev-computer-99/800/600",
-      "imageHint": "android coding"
-    },
-    {
-      "id": "project-web",
-      "description": "A sleek modern laptop displaying a full-stack web application dashboard with real-time analytics and a code editor visible in a split screen",
-      "imageUrl": "https://picsum.photos/seed/web-architecture-11/800/600",
-      "imageHint": "web development"
-    },
-    {
-      "id": "project-software",
-      "description": "Macro shot of a high-performance computer motherboard with glowing RGB accents and liquid cooling tubes, representing core software engineering",
-      "imageUrl": "https://picsum.photos/seed/server-hardware-44/800/600",
-      "imageHint": "computer hardware"
-    },
-    {
-      "id": "project-ui",
-      "description": "A high-resolution monitor showing a complex UI/UX design system in a modern design tool with wireframes and color palettes",
-      "imageUrl": "https://picsum.photos/seed/ui-ux-computer-55/800/600",
-      "imageHint": "ui design"
-    }
-  ]
+  "placeholderImages": []
 }

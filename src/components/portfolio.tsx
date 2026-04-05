@@ -2,10 +2,8 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Github, Smartphone, Monitor, Database, ShieldCheck } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { ExternalLink, Github, Smartphone, Monitor, Database, ShieldCheck, Binary, Cpu, Layers, Terminal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export function Portfolio() {
@@ -16,6 +14,7 @@ export function Portfolio() {
       category: "Mobile OS Development",
       tech: ["Kotlin", "C++", "Jetpack Compose"],
       icon: Smartphone,
+      charIcon: Smartphone,
       accent: "text-primary"
     },
     {
@@ -24,6 +23,7 @@ export function Portfolio() {
       category: "Enterprise Web App",
       tech: ["Next.js", "Genkit", "PostgreSQL"],
       icon: Monitor,
+      charIcon: Layers,
       accent: "text-secondary"
     },
     {
@@ -32,6 +32,7 @@ export function Portfolio() {
       category: "Security Infrastructure",
       tech: ["Go", "Docker", "Kubernetes"],
       icon: Database,
+      charIcon: Binary,
       accent: "text-primary"
     },
     {
@@ -40,6 +41,7 @@ export function Portfolio() {
       category: "Design System Utility",
       tech: ["TypeScript", "Tailwind", "Canvas"],
       icon: ShieldCheck,
+      charIcon: Cpu,
       accent: "text-secondary"
     }
   ];
@@ -63,56 +65,50 @@ export function Portfolio() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {projects.map((project) => {
-            const img = PlaceHolderImages.find(p => p.id === project.id);
-            return (
-              <div key={project.id} className="group relative rounded-[2.5rem] overflow-hidden border border-white/5 bg-card hover:border-primary/30 transition-all duration-500">
-                <div className="aspect-[16/10] relative overflow-hidden bg-muted">
-                  {img?.imageUrl ? (
-                    <Image
-                      src={img.imageUrl}
-                      alt={img.description || project.title}
-                      fill
-                      className="object-cover transform group-hover:scale-110 transition-transform duration-1000 grayscale-[0.5] group-hover:grayscale-0"
-                      data-ai-hint={img.imageHint}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <project.icon size={64} className="opacity-10 text-primary" />
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent opacity-80" />
-                  
-                  <div className="absolute top-6 left-6">
-                    <div className="bg-background/80 backdrop-blur-xl p-4 rounded-2xl border border-white/10 shadow-lg">
-                      <project.icon className={project.accent} size={28} />
-                    </div>
+          {projects.map((project) => (
+            <div key={project.id} className="group relative rounded-[2.5rem] overflow-hidden border border-white/5 bg-card/40 hover:border-primary/30 transition-all duration-500 backdrop-blur-xl">
+              <div className="aspect-[16/10] relative overflow-hidden bg-gradient-to-br from-white/[0.02] to-white/[0.05] flex items-center justify-center">
+                {/* Visual Character Symbol for the Project */}
+                <div className="relative">
+                   <div className="absolute inset-0 bg-primary/10 blur-2xl rounded-full scale-150" />
+                   <project.charIcon size={120} className={`${project.accent} opacity-40 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-700`} />
+                </div>
+                
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
+                
+                <div className="absolute top-6 left-6">
+                  <div className="bg-background/80 backdrop-blur-xl p-4 rounded-2xl border border-white/10 shadow-lg">
+                    <project.icon className={project.accent} size={28} />
                   </div>
                 </div>
-
-                <div className="p-10 space-y-6">
-                  <div className="flex justify-between items-start">
-                    <div className="space-y-2">
-                      <p className="text-xs font-bold text-primary uppercase tracking-widest">{project.category}</p>
-                      <h3 className="text-3xl font-bold group-hover:text-primary transition-colors">{project.title}</h3>
-                    </div>
-                    <div className="flex gap-3">
-                      <Link href="#" className="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-primary hover:text-background transition-all"><Github size={22} /></Link>
-                      <Link href="#" className="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-primary hover:text-background transition-all"><ExternalLink size={22} /></Link>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3">
-                    {project.tech.map((t) => (
-                      <Badge key={t} variant="secondary" className="bg-white/5 text-primary-foreground border-white/10 px-4 py-1 text-xs font-medium rounded-lg">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
+                
+                <div className="absolute top-6 right-6 font-mono text-[10px] text-muted-foreground opacity-30 select-none">
+                   PROJECT_REF::{project.id.toUpperCase()}
                 </div>
               </div>
-            );
-          })}
+
+              <div className="p-10 space-y-6">
+                <div className="flex justify-between items-start">
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-primary uppercase tracking-widest">{project.category}</p>
+                    <h3 className="text-3xl font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                  </div>
+                  <div className="flex gap-3">
+                    <Link href="#" className="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-primary hover:text-background transition-all"><Github size={22} /></Link>
+                    <Link href="#" className="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-primary hover:text-background transition-all"><ExternalLink size={22} /></Link>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  {project.tech.map((t) => (
+                    <Badge key={t} variant="secondary" className="bg-white/5 text-primary-foreground border-white/10 px-4 py-1 text-xs font-medium rounded-lg">
+                      {t}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

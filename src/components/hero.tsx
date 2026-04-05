@@ -3,14 +3,10 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Terminal, Cpu } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { ArrowRight, Code, Terminal, Cpu, Bot, Binary, Database } from "lucide-react";
 
 export function Hero() {
-  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-laptop');
-
   return (
     <section className="relative pt-40 pb-20 overflow-hidden">
       <div className="scanline" />
@@ -22,7 +18,7 @@ export function Hero() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8 animate-slide-up">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
-              <Cpu size={14} /> Available for New Projects
+              <Cpu size={14} /> System Online: Moomin Sartaj
             </div>
             
             <h1 className="text-6xl lg:text-8xl font-bold leading-[1.1]">
@@ -64,21 +60,27 @@ export function Hero() {
 
           <div className="relative group animate-fade-in delay-500">
             <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
-            <div className="relative aspect-[4/5] lg:aspect-square rounded-[2rem] overflow-hidden border border-white/10 bg-card shadow-2xl">
-              {heroImg?.imageUrl ? (
-                <Image
-                  src={heroImg.imageUrl}
-                  alt={heroImg.description}
-                  fill
-                  className="object-cover transform group-hover:scale-105 transition-transform duration-1000"
-                  priority
-                  data-ai-hint={heroImg.imageHint}
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Terminal size={64} className="text-primary opacity-20" />
-                </div>
-              )}
+            <div className="relative aspect-square rounded-[2rem] overflow-hidden border border-white/10 bg-card/40 flex items-center justify-center shadow-2xl backdrop-blur-3xl">
+              {/* Abstract Tech Character Representation */}
+              <div className="relative flex flex-col items-center">
+                 <div className="absolute -top-10 animate-bounce">
+                    <Bot size={120} className="text-primary/40" />
+                 </div>
+                 <div className="grid grid-cols-3 gap-6 opacity-20">
+                    <Binary size={40} /> <Database size={40} /> <Code size={40} />
+                    <Cpu size={40} /> <Terminal size={40} /> <Binary size={40} />
+                    <Database size={40} /> <Code size={40} /> <Cpu size={40} />
+                 </div>
+                 <div className="mt-8 text-center">
+                    <div className="text-4xl font-mono text-primary font-bold tracking-tighter animate-pulse">
+                       &lt;M-SARTAJ /&gt;
+                    </div>
+                    <div className="text-xs font-mono text-muted-foreground mt-2">
+                       INITIALIZING CORE_SYSTEM...
+                    </div>
+                 </div>
+              </div>
+              
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
               
               <div className="absolute bottom-8 left-8 right-8 p-6 glass-card rounded-2xl">
@@ -87,8 +89,8 @@ export function Hero() {
                     <Code size={24} />
                   </div>
                   <div>
-                    <p className="text-sm font-bold">Currently Building</p>
-                    <p className="text-xs text-muted-foreground">Next-Gen Enterprise Solutions</p>
+                    <p className="text-sm font-bold">Status: Active</p>
+                    <p className="text-xs text-muted-foreground">Building Next-Gen Systems</p>
                   </div>
                 </div>
               </div>
