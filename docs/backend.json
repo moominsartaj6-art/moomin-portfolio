@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "ProjectRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ProjectRequest",
+      "type": "object",
+      "description": "Represents a project inquiry or contact request submitted by a client through the portfolio website, including their contact details and project requirements.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ProjectRequest entity."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "The full name of the client submitting the project request."
+        },
+        "clientEmail": {
+          "type": "string",
+          "description": "The email address of the client, used for communication.",
+          "format": "email"
+        },
+        "clientPhoneNumber": {
+          "type": "string",
+          "description": "The phone number provided by the client for contact."
+        },
+        "clientAddress": {
+          "type": "string",
+          "description": "The physical address of the client or their organization."
+        },
+        "serviceRequested": {
+          "type": "string",
+          "description": "The specific type of service the client is requesting (e.g., 'Website Development', 'Android App Development', 'UI/UX Design')."
+        },
+        "projectRequirements": {
+          "type": "string",
+          "description": "A detailed description of the client's project needs and requirements."
+        },
+        "permissionToProceed": {
+          "type": "boolean",
+          "description": "Indicates if the client has explicitly granted permission for Moomin Sartaj to proceed with the project inquiry and initial steps."
+        },
+        "requestDate": {
+          "type": "string",
+          "description": "The date and time when the project request was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "clientName",
+        "clientEmail",
+        "clientPhoneNumber",
+        "clientAddress",
+        "serviceRequested",
+        "projectRequirements",
+        "permissionToProceed",
+        "requestDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/project_requests/{requestId}",
+        "definition": {
+          "entityName": "ProjectRequest",
+          "schema": {
+            "$ref": "#/backend/entities/ProjectRequest"
+          },
+          "description": "Stores individual project inquiries submitted by clients through the portfolio website. These documents are publicly writable by any client (even unauthenticated) and readable/listable only by the designated administrator. No denormalized authorization fields are required as authorization for read/list is handled by a separate 'admin_users' collection, and write is public.",
+          "params": [
+            {
+              "name": "requestId",
+              "description": "The unique identifier for a specific project request."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/admin_users/{adminUid}",
+        "definition": {
+          "entityName": "admin_user",
+          "schema": {
+            "$ref": "#/backend/entities/user"
+          },
+          "description": "This collection serves as the database-backed access control (DBAC) mechanism for identifying administrators. The presence of a document in this collection, where the document ID matches a user's UID, grants administrative privileges (e.g., to read ProjectRequests). This collection implements Authorization Independence for global roles by storing admin UIDs directly.",
+          "params": [
+            {
+              "name": "adminUid",
+              "description": "The Firebase Authentication UID of a user designated as an administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure addresses the need for secure handling of client project requests while adhering to all core design principles and strategy mandates. The primary entity, 'ProjectRequest', is stored in a top-level collection, `/project_requests/{requestId}`. This collection is designed for public write access (allowing unauthenticated clients to submit requests) and restricted read/list access (only for Moomin Sartaj, the administrator).\n\n**Authorization Independence:** This structure achieves Authorization Independence by ensuring that all authorization decisions are atomic and do not rely on `get()` calls to parent documents or other data dependencies. For submitting project requests, any user (even unauthenticated) can `create` a document in `/project_requests`, meaning no prior authorization context is needed. For the administrator to `read` or `list` these requests, authorization is determined by an `exists()` check against a dedicated `/admin_users/{adminUid}` collection. This check is an atomic operation, fulfilling the mandate for Authorization Independence and simplifying security rules significantly.\n\n**QAPs (Rules are not Filters):** The design fully supports Query-Able Paths (QAPs). For the `/project_requests` collection, anonymous users can only `create` documents. Any `read` or `list` operation is explicitly restricted to authenticated users whose UID exists in the `/admin_users` collection. This means that if an unauthorized user attempts to `list` requests, the operation will be denied outright by the security rules, preventing the need for client-side filtering and ensuring that rules are not used as filters."
+  }
+}

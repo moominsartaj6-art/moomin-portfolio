@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * DOCUMENTATION
+     *
+     * Core Philosophy:
+     * This ruleset implements a "Public Submission, Private Management" model. It allows any user, 
+     * including unauthenticated visitors, to submit project inquiries, while restricting 
+     * access to view or manage these inquiries to authorized administrators only.
+     *
+     * Data Structure:
+     * - `/project_requests/{requestId}`: Top-level collection for client submissions.
+     * - `/admin_users/{adminUid}`: A lookup collection used to identify users with administrative privileges.
+     *
+     * Key Security Decisions:
+     * 1. Public Submission: The `create` operation for project requests is open to the public to 
+     *    facilitate leads from the portfolio website.
+     * 2. DBAC (Database-Backed Access Control): Administrative rights are granted by the presence 
+     *    of a user's UID in the `admin_users` collection. This allows for dynamic role management 
+     *    without complex custom claims.
+     * 3. Restricted Admin Listing: To prevent enumeration of staff/admin accounts, listing the 
+     *    `admin_users` collection is disabled.
+     * 4. Relational Integrity: On creation of a project request, the document must contain an 
+     *    `id` field matching the Firestore Document ID.
+     *
+     * Denormalization for Authorization:
+     * Authorization for reading sensitive client data is handled via an `exists()` check against 
+     * the `/admin_users` collection. This provides a clean separation between the data being 
+     * secured and the authorization logic.
+     */
+
+    // --- Helper Functions ---
+
+    /** Checks if the user is authenticated with Firebase Auth. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** 
+     * Checks if the current user's UID exists in the admin_users collection. 
+     * This is the primary gate for administrative actions.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admin_users/$(request.auth.uid));
+    }
+
+    /** Verifies that a document exists before allowing an update or delete. */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for project inquiries submitted by clients. Public can create; only admins can read/manage.
+     * @path /project_requests/{requestId}
+     * @allow (create) if the ID in data matches the path ID (Public Access).
+     * @deny (get/list) if the user is not an administrator.
+     * @principle Public write access for lead generation; administrative gate for PII protection.
+     */
+    match /project_requests/{requestId} {
+      allow get, list: if isAdmin();
+      allow create: if request.resource.data.id == requestId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Defines which users have administrative privileges.
+     * @path /admin_users/{adminUid}
+     * @allow (get) if the user is checking their own admin status.
+     * @deny (create/update/delete) for all users via client SDK (managed via Admin SDK/Console).
+     * @principle Role-based access control via a dedicated lookup collection.
+     */
+    match /admin_users/{adminUid} {
+      allow get: if isSignedIn() && request.auth.uid == adminUid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}
