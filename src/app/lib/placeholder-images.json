@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "profile",
+      "description": "Professional portrait of Moomin Sartaj",
+      "imageUrl": "https://picsum.photos/seed/moomin-profile/600/600",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "project-1",
+      "description": "Android E-commerce App",
+      "imageUrl": "https://picsum.photos/seed/project1/800/600",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "project-2",
+      "description": "SaaS Dashboard Website",
+      "imageUrl": "https://picsum.photos/seed/project2/800/600",
+      "imageHint": "dashboard interface"
+    },
+    {
+      "id": "project-3",
+      "description": "Custom CRM Software",
+      "imageUrl": "https://picsum.photos/seed/project3/800/600",
+      "imageHint": "business software"
+    },
+    {
+      "id": "project-4",
+      "description": "UI/UX Fintech Redesign",
+      "imageUrl": "https://picsum.photos/seed/project4/800/600",
+      "imageHint": "ux design"
+    }
+  ]
+}

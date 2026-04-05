@@ -1,0 +1,105 @@
+
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { generateAboutMeDescription } from "@/ai/flows/generate-about-me-description";
+import { Button } from "@/components/ui/button";
+import { Sparkles, Loader2 } from "lucide-react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+export function AboutMe() {
+  const [description, setDescription] = useState<string>("");
+  const [loading, setLoading] = useState(true);
+
+  const profileImg = PlaceHolderImages.find(img => img.id === 'profile');
+
+  const fetchDescription = async () => {
+    setLoading(true);
+    try {
+      const result = await generateAboutMeDescription({
+        name: "Moomin Sartaj",
+        role: "Full-stack Engineer",
+        specialties: ["Android Development", "Web Development", "UI/UX Design", "Software Architecture"],
+        technologies: ["NextJS", "Firebase", "Genkit", "Tailwind CSS", "React Native"],
+        yearsOfExperience: 5,
+        goals: "To build intuitive and impactful digital products that define the next generation of technology."
+      });
+      setDescription(result.aboutMeParagraph);
+    } catch (error) {
+      console.error("Error generating bio:", error);
+      setDescription("Moomin Sartaj is a passionate Full-stack Engineer with over 5 years of experience in creating cutting-edge digital experiences. Specializing in high-performance Android apps and responsive web platforms, he combines technical mastery with creative UI/UX design to deliver results that exceed expectations.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDescription();
+  }, []);
+
+  return (
+    <section id="about" className="py-24 bg-muted/30">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="relative group">
+            <div className="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity" />
+            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border">
+              <Image
+                src={profileImg?.imageUrl || ""}
+                alt={profileImg?.description || "Moomin Sartaj"}
+                fill
+                className="object-cover transform group-hover:scale-105 transition-transform duration-700"
+                data-ai-hint={profileImg?.imageHint}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <h2 className="text-3xl md:text-4xl font-bold">
+              Behind the <span className="text-primary">Code</span>
+            </h2>
+            
+            <div className="relative min-h-[150px] p-6 rounded-2xl bg-background border border-border/50 shadow-inner">
+              {loading ? (
+                <div className="flex flex-col items-center justify-center h-full gap-4 text-muted-foreground py-12">
+                  <Loader2 className="animate-spin text-primary" size={32} />
+                  <p className="animate-pulse">Crafting AI-powered bio...</p>
+                </div>
+              ) : (
+                <div className="animate-fade-in">
+                  <div className="flex items-center gap-2 mb-4 text-xs font-semibold text-primary uppercase tracking-widest">
+                    <Sparkles size={14} /> AI Optimized Professional Bio
+                  </div>
+                  <p className="text-lg leading-relaxed text-muted-foreground italic">
+                    "{description}"
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="flex gap-4">
+              <Button onClick={fetchDescription} variant="ghost" size="sm" className="text-xs hover:bg-primary/10 hover:text-primary transition-all rounded-full" disabled={loading}>
+                <Sparkles size={14} className="mr-2" /> Regenerate Bio
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 pt-6">
+              {[
+                { label: "Location", value: "Global / Remote" },
+                { label: "Education", value: "Comp. Science B.S." },
+                { label: "Language", value: "English, Professional" },
+                { label: "Freelance", value: "Available" }
+              ].map((item) => (
+                <div key={item.label}>
+                  <p className="text-sm text-muted-foreground">{item.label}</p>
+                  <p className="font-semibold">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
