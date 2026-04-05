@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -60,14 +59,20 @@ export function Portfolio() {
             const img = PlaceHolderImages.find(p => p.id === project.id);
             return (
               <div key={project.id} className="group relative rounded-3xl overflow-hidden border border-border/50 bg-background">
-                <div className="aspect-video relative overflow-hidden">
-                  <Image
-                    src={img?.imageUrl || ""}
-                    alt={img?.description || project.title}
-                    fill
-                    className="object-cover transform group-hover:scale-110 transition-transform duration-700"
-                    data-ai-hint={img?.imageHint}
-                  />
+                <div className="aspect-video relative overflow-hidden bg-muted">
+                  {img?.imageUrl ? (
+                    <Image
+                      src={img.imageUrl}
+                      alt={img.description || project.title}
+                      fill
+                      className="object-cover transform group-hover:scale-110 transition-transform duration-700"
+                      data-ai-hint={img.imageHint}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
+                      <project.icon size={48} className="opacity-20" />
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                   
                   <div className="absolute top-4 left-4">

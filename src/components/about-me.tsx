@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -44,14 +43,20 @@ export function AboutMe() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative group">
             <div className="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity" />
-            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border">
-              <Image
-                src={profileImg?.imageUrl || ""}
-                alt={profileImg?.description || "Moomin Sartaj"}
-                fill
-                className="object-cover transform group-hover:scale-105 transition-transform duration-700"
-                data-ai-hint={profileImg?.imageHint}
-              />
+            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border bg-muted">
+              {profileImg?.imageUrl ? (
+                <Image
+                  src={profileImg.imageUrl}
+                  alt={profileImg.description || "Moomin Sartaj"}
+                  fill
+                  className="object-cover transform group-hover:scale-105 transition-transform duration-700"
+                  data-ai-hint={profileImg.imageHint}
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
+                  <Sparkles size={48} className="opacity-20" />
+                </div>
+              )}
             </div>
           </div>
 
