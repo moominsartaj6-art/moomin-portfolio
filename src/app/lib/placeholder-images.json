@@ -3,38 +3,38 @@
   "placeholderImages": [
     {
       "id": "hero-landscape",
-      "description": "Futuristic tech workspace landscape with purple neon lighting",
-      "imageUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
+      "description": "A high-tech futuristic workspace with neon blue and purple highlights",
+      "imageUrl": "https://picsum.photos/seed/tech1/1200/600",
       "imageHint": "tech workspace"
     },
     {
       "id": "profile",
-      "description": "Professional UI/UX Design Interface on a modern monitor",
-      "imageUrl": "https://images.unsplash.com/photo-1581291518062-c9a79d7df7f4?auto=format&fit=crop&w=800&h=800&q=80",
-      "imageHint": "ui interface"
+      "description": "Professional developer portrait style illustration",
+      "imageUrl": "https://picsum.photos/seed/dev/800/800",
+      "imageHint": "software developer"
     },
     {
       "id": "project-1",
-      "description": "Modern E-commerce Mobile Application interface",
-      "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
+      "description": "Modern mobile application interface design",
+      "imageUrl": "https://picsum.photos/seed/app1/800/600",
       "imageHint": "mobile app"
     },
     {
       "id": "project-2",
-      "description": "SaaS Data Analytics Dashboard with colorful charts",
-      "imageUrl": "https://images.unsplash.com/photo-1551288049-bbbda536639a?auto=format&fit=crop&w=800&q=80",
-      "imageHint": "data dashboard"
+      "description": "Corporate website dashboard analytics",
+      "imageUrl": "https://picsum.photos/seed/web1/800/600",
+      "imageHint": "web dashboard"
     },
     {
       "id": "project-3",
-      "description": "Enterprise software code on a dual monitor setup",
-      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-      "imageHint": "business software"
+      "description": "Code editor showing complex software architecture",
+      "imageUrl": "https://picsum.photos/seed/code1/800/600",
+      "imageHint": "programming code"
     },
     {
       "id": "project-4",
-      "description": "Clean and minimalist UI design system",
-      "imageUrl": "https://images.unsplash.com/photo-1586717791821-3f44a563ce4c?auto=format&fit=crop&w=800&q=80",
+      "description": "Clean minimalist UI design kit",
+      "imageUrl": "https://picsum.photos/seed/ui1/800/600",
       "imageHint": "ui design"
     }
   ]

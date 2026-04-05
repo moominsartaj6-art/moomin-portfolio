@@ -35,9 +35,6 @@ export default function AdminDashboard() {
         <p className="text-muted-foreground max-w-md">
           Please sign in with an authorized account to view project inquiries.
         </p>
-        <div className="p-4 bg-muted rounded-xl text-sm">
-          Tip: You can enable anonymous sign-in or password auth in the Firebase Console.
-        </div>
       </div>
     );
   }
@@ -48,58 +45,61 @@ export default function AdminDashboard() {
       <main className="pt-32 pb-24 max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between mb-12">
           <div>
-            <h1 className="text-4xl font-bold mb-2">Project Inquiries</h1>
-            <p className="text-muted-foreground">Review and manage client requests submitted via the portfolio.</p>
+            <h1 className="text-4xl font-bold mb-2 text-primary">Admin Dashboard</h1>
+            <p className="text-muted-foreground">Recent project inquiries from your portfolio.</p>
           </div>
-          <Badge variant="secondary" className="px-4 py-1 text-lg">
-            {requests?.length || 0} Total
+          <Badge variant="secondary" className="px-4 py-1 text-lg rounded-full">
+            {requests?.length || 0} Inquiries
           </Badge>
         </div>
 
         {!requests || requests.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 text-muted-foreground bg-muted/20 rounded-3xl border border-dashed">
+          <div className="flex flex-col items-center justify-center py-24 text-muted-foreground bg-muted/10 rounded-3xl border border-dashed border-border/50">
             <Inbox size={64} className="mb-4 opacity-20" />
             <p className="text-xl font-medium">No inquiries yet</p>
-            <p className="text-sm">When clients fill out the form, they will appear here.</p>
           </div>
         ) : (
           <div className="grid gap-6">
             {requests.map((request: any) => (
-              <Card key={request.id} className="glass-card overflow-hidden">
-                <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 bg-muted/10">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                      <User size={20} />
+              <Card key={request.id} className="glass-card overflow-hidden border-border/50">
+                <CardHeader className="flex flex-row items-center justify-between border-b border-border/30 bg-muted/5 p-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                      <User size={24} />
                     </div>
                     <div>
-                      <CardTitle className="text-xl">{request.clientName}</CardTitle>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
+                      <CardTitle className="text-xl font-bold">{request.clientName}</CardTitle>
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1 font-medium uppercase tracking-wider">
                         <Calendar size={12} />
-                        {new Date(request.requestDate).toLocaleDateString()} at {new Date(request.requestDate).toLocaleTimeString()}
+                        {new Date(request.requestDate).toLocaleDateString()}
                       </div>
                     </div>
                   </div>
-                  <Badge className="bg-primary">{request.serviceRequested}</Badge>
                 </CardHeader>
-                <CardContent className="p-6 grid md:grid-cols-2 gap-8">
-                  <div className="space-y-4">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-primary">Contact Details</h4>
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3 text-sm">
-                        <Phone size={16} className="text-muted-foreground" />
-                        <a href={`tel:${request.clientPhoneNumber}`} className="hover:text-primary transition-colors">{request.clientPhoneNumber}</a>
-                      </div>
-                      <div className="flex items-center gap-3 text-sm">
-                        <MapPin size={16} className="text-muted-foreground" />
-                        <span>{request.clientAddress}</span>
+                <CardContent className="p-8 grid md:grid-cols-2 gap-8">
+                  <div className="space-y-6">
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Contact Details</h4>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-base">
+                          <Phone size={18} className="text-muted-foreground" />
+                          <a href={`tel:${request.clientPhoneNumber}`} className="hover:text-primary transition-colors font-medium">
+                            {request.clientPhoneNumber}
+                          </a>
+                        </div>
+                        <div className="flex items-center gap-3 text-base">
+                          <MapPin size={18} className="text-muted-foreground" />
+                          <span className="font-medium">{request.clientAddress}</span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <div className="space-y-4">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-primary">Additional Info</h4>
-                    <p className="text-sm leading-relaxed p-4 bg-muted/30 rounded-2xl border">
-                      No additional message provided. Lead from {request.clientAddress}.
-                    </p>
+                  <div className="flex items-center justify-end">
+                    <Button asChild variant="outline" className="rounded-full">
+                      <a href={`https://wa.me/${request.clientPhoneNumber.replace(/\+/g, '')}`} target="_blank" rel="noopener noreferrer">
+                        Chat on WhatsApp
+                      </a>
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
