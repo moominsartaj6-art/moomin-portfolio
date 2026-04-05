@@ -5,7 +5,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { generateAboutMeDescription } from "@/ai/flows/generate-about-me-description";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Loader2, User } from "lucide-react";
+import { Sparkles, Loader2, Layout } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function AboutMe() {
@@ -43,7 +43,7 @@ export function AboutMe() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative group">
             <div className="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity" />
-            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border bg-muted">
+            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border bg-muted shadow-2xl">
               {profileImg?.imageUrl ? (
                 <Image
                   src={profileImg.imageUrl}
@@ -54,7 +54,7 @@ export function AboutMe() {
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-muted">
-                  <User size={64} className="opacity-20" />
+                  <Layout size={64} className="opacity-20" />
                 </div>
               )}
             </div>
@@ -62,7 +62,7 @@ export function AboutMe() {
 
           <div className="space-y-8">
             <h2 className="text-3xl md:text-5xl font-bold">
-              Behind the <span className="text-primary">Code</span>
+              Behind the <span className="text-primary">Design</span>
             </h2>
             
             <div className="relative min-h-[150px] p-8 rounded-3xl bg-background border border-border/50 shadow-inner">
