@@ -2,12 +2,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, Phone, Send, CheckCircle2, Loader2, MessageSquare } from "lucide-react";
+import { MapPin, Phone, CheckCircle2, Loader2, MessageSquare, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent } from "@/components/ui/card";
 import { useFirestore, useMemoFirebase, addDocumentNonBlocking } from "@/firebase";
 import { collection } from "firebase/firestore";
@@ -30,18 +28,17 @@ export function Contact() {
     const formData = new FormData(e.currentTarget);
     
     const clientName = formData.get("name") as string;
-    const clientEmail = formData.get("email") as string;
     const clientPhone = formData.get("phone") as string;
-    const clientMessage = formData.get("message") as string;
+    const village = formData.get("village") as string;
 
     const newRequest = {
       id: crypto.randomUUID(),
       clientName,
-      clientEmail,
+      clientEmail: "Not provided",
       clientPhoneNumber: clientPhone,
-      clientAddress: "Not specified",
-      serviceRequested: "WhatsApp Inquiry",
-      projectRequirements: clientMessage,
+      clientAddress: village,
+      serviceRequested: "Quick WhatsApp Inquiry",
+      projectRequirements: `Inquiry from ${village}`,
       permissionToProceed: true,
       requestDate: new Date().toISOString(),
     };
@@ -54,9 +51,8 @@ export function Contact() {
 I have a project inquiry.
 
 Name: ${clientName}
-Email: ${clientEmail}
 Phone: ${clientPhone}
-Message: ${clientMessage}`;
+Village: ${village}`;
 
     const encodedMessage = encodeURIComponent(whatsappMessage);
     const whatsappUrl = `https://wa.me/918491010049?text=${encodedMessage}`;
@@ -77,8 +73,8 @@ Message: ${clientMessage}`;
             <div className="space-y-4">
               <h2 className="text-4xl font-bold leading-tight">Let's Build Something <span className="gradient-text">Exceptional</span> Together</h2>
               <p className="text-muted-foreground text-lg">
-                Have a project in mind or just want to say hi? I'm always open to discussing 
-                new opportunities and visionary ideas.
+                I'm always open to discussing new opportunities and visionary ideas. 
+                Fill out the quick form to reach me on WhatsApp.
               </p>
             </div>
 
@@ -133,26 +129,17 @@ Message: ${clientMessage}`;
                     <Input id="name" name="name" placeholder="Enter your name" required className="bg-background/50" />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address</Label>
-                      <Input id="email" name="email" type="email" placeholder="email@example.com" required className="bg-background/50" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" name="phone" type="tel" placeholder="+91..." required className="bg-background/50" />
-                    </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number</Label>
+                    <Input id="phone" name="phone" type="tel" placeholder="+91 8491010049" required className="bg-background/50" />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea 
-                      id="message" 
-                      name="message"
-                      placeholder="Tell me about your project, vision, and goals..." 
-                      className="min-h-[120px] bg-background/50"
-                      required
-                    />
+                    <Label htmlFor="village">Village / Address</Label>
+                    <div className="relative">
+                      <Input id="village" name="village" placeholder="Enter your village" required className="bg-background/50 pl-10" />
+                      <Home className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+                    </div>
                   </div>
 
                   <Button type="submit" className="w-full rounded-full h-12 text-lg font-semibold gap-2 bg-green-600 hover:bg-green-700 text-white" disabled={loading}>
