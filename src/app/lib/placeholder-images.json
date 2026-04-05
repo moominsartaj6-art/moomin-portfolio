@@ -3,38 +3,38 @@
   "placeholderImages": [
     {
       "id": "hero-laptop",
-      "description": "Ultra-wide shot of a high-end developer workstation with a laptop displaying complex React code and cyan backlit mechanical keyboard",
-      "imageUrl": "https://picsum.photos/seed/coding-workstation-88/1200/800",
-      "imageHint": "coding laptop"
+      "description": "Premium ultra-wide developer workstation with a high-end laptop, mechanical keyboard, and vertical monitor displaying complex React code in a dark environment with cyan neon lighting",
+      "imageUrl": "https://picsum.photos/seed/tech-workstation-88/1200/800",
+      "imageHint": "coding workstation"
     },
     {
       "id": "about-dev",
-      "description": "Close up of a programmer typing on a high-end computer with multiple monitors showing software architecture diagrams and terminal windows",
-      "imageUrl": "https://picsum.photos/seed/developer-at-work-22/800/800",
+      "description": "Cinematic close-up of a programmer's hands typing on a backlit mechanical keyboard with multiple monitors showing software architecture and data streams in the background",
+      "imageUrl": "https://picsum.photos/seed/pro-developer-22/800/800",
       "imageHint": "programmer workspace"
     },
     {
       "id": "project-android",
-      "description": "High-resolution screen showing Android Studio with a complex Kotlin app architecture and emulated mobile device",
-      "imageUrl": "https://picsum.photos/seed/android-programming-99/800/600",
+      "description": "High-resolution screen showing an Android development environment with Kotlin code and a mobile app preview on a side-car device",
+      "imageUrl": "https://picsum.photos/seed/android-dev-computer-99/800/600",
       "imageHint": "android coding"
     },
     {
       "id": "project-web",
-      "description": "Full-stack development environment with VS Code, browser dev tools, and real-time database logs",
-      "imageUrl": "https://picsum.photos/seed/web-dev-computer-11/800/600",
+      "description": "A sleek modern laptop displaying a full-stack web application dashboard with real-time analytics and a code editor visible in a split screen",
+      "imageUrl": "https://picsum.photos/seed/web-architecture-11/800/600",
       "imageHint": "web development"
     },
     {
       "id": "project-software",
-      "description": "Clean shot of server room hardware and high-performance computing clusters with glowing status LEDs",
-      "imageUrl": "https://picsum.photos/seed/server-infrastructure-44/800/600",
-      "imageHint": "server computer"
+      "description": "Macro shot of a high-performance computer motherboard with glowing RGB accents and liquid cooling tubes, representing core software engineering",
+      "imageUrl": "https://picsum.photos/seed/server-hardware-44/800/600",
+      "imageHint": "computer hardware"
     },
     {
       "id": "project-ui",
-      "description": "Modern desk setup with a high-resolution monitor showing a sleek user interface design kit and wireframes",
-      "imageUrl": "https://picsum.photos/seed/tech-ui-design-55/800/600",
+      "description": "A high-resolution monitor showing a complex UI/UX design system in a modern design tool with wireframes and color palettes",
+      "imageUrl": "https://picsum.photos/seed/ui-ux-computer-55/800/600",
       "imageHint": "ui design"
     }
   ]

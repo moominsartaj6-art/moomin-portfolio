@@ -44,7 +44,7 @@ export function Contact() {
       requestDate: new Date().toISOString(),
     };
 
-    // Save to Firestore
+    // Save to Firestore backup
     addDocumentNonBlocking(requestsRef, newRequest);
     
     // Construct WhatsApp message
