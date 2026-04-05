@@ -2,40 +2,40 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-landscape",
-      "description": "Ultra-modern professional developer workstation with triple monitor setup and ambient cyan lighting",
-      "imageUrl": "https://picsum.photos/seed/dev-setup/1200/600",
-      "imageHint": "developer workstation"
+      "id": "hero-laptop",
+      "description": "Premium developer workstation with high-end laptop showing complex source code in a dark room with cyan ambient lighting",
+      "imageUrl": "https://picsum.photos/seed/tech-workspace-hero/1200/600",
+      "imageHint": "coding workspace"
     },
     {
-      "id": "profile",
-      "description": "Professional software engineer working in a high-tech dark environment",
-      "imageUrl": "https://picsum.photos/seed/coder-dark/800/800",
-      "imageHint": "coder profile"
+      "id": "about-dev",
+      "description": "Professional developer focused on a triple monitor setup with glowing terminal screens and code architecture diagrams",
+      "imageUrl": "https://picsum.photos/seed/dev-focused-work/800/800",
+      "imageHint": "developer working"
     },
     {
-      "id": "project-1",
-      "description": "High-density server room with glowing blue network status lights",
-      "imageUrl": "https://picsum.photos/seed/datacenter/800/600",
-      "imageHint": "server room"
+      "id": "project-android",
+      "description": "Android app development interface on a high-resolution screen with futuristic UI elements",
+      "imageUrl": "https://picsum.photos/seed/android-dev-ui/800/600",
+      "imageHint": "android coding"
     },
     {
-      "id": "project-2",
-      "description": "Close-up of clean source code on a high-resolution terminal screen",
-      "imageUrl": "https://picsum.photos/seed/code-screen/800/600",
-      "imageHint": "source code"
+      "id": "project-web",
+      "description": "Full-stack web dashboard with real-time data visualizations and modern CSS layouts",
+      "imageUrl": "https://picsum.photos/seed/web-app-dashboard/800/600",
+      "imageHint": "web development"
     },
     {
-      "id": "project-3",
-      "description": "Intricate computer motherboard with illuminated circuits and cooling systems",
-      "imageUrl": "https://picsum.photos/seed/hardware-tech/800/600",
-      "imageHint": "computer hardware"
+      "id": "project-software",
+      "description": "Complex backend software architecture and server log monitoring on a dark terminal",
+      "imageUrl": "https://picsum.photos/seed/software-backend-dev/800/600",
+      "imageHint": "software development"
     },
     {
-      "id": "project-4",
-      "description": "Abstract visualization of cloud computing and global data networks",
-      "imageUrl": "https://picsum.photos/seed/cloud-data/800/600",
-      "imageHint": "cloud network"
+      "id": "project-ui",
+      "description": "Abstract tech visual of a futuristic user interface design kit",
+      "imageUrl": "https://picsum.photos/seed/ui-ux-tech-design/800/600",
+      "imageHint": "tech design"
     }
   ]
 }

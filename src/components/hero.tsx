@@ -5,69 +5,94 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Image as ImageIcon } from "lucide-react";
+import { ArrowRight, Code, Terminal, Cpu } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Hero() {
-  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-landscape');
+  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-laptop');
 
   return (
-    <section className="relative pt-32 pb-16 overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 blur-[120px] rounded-full -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 blur-[120px] rounded-full -z-10" />
+    <section className="relative pt-40 pb-20 overflow-hidden">
+      <div className="scanline" />
+      {/* Dynamic Background elements */}
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[150px] rounded-full -z-10 animate-pulse" />
+      <div className="absolute -bottom-20 -left-20 w-[600px] h-[600px] bg-secondary/5 blur-[120px] rounded-full -z-10" />
       
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col gap-10 animate-slide-up">
-          <div className="space-y-6 max-w-4xl">
-            <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-              I'm <span className="gradient-text">Moomin Sartaj</span>, Creating Excellence with Futuristic Software
-            </h1>
-            
-            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              I am a dedicated full-stack developer specializing in building high-performance 
-              applications, responsive websites, and robust software solutions.
-            </p>
-            
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Button asChild size="lg" className="rounded-full px-8 gap-2 bg-primary hover:bg-primary/90">
-                <Link href="#portfolio">
-                  View Projects <ArrowRight size={18} />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full px-8 border-primary/20 hover:bg-primary/5">
-                <Link href="#contact">Contact Me</Link>
-              </Button>
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="space-y-8 animate-slide-up">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
+              <Cpu size={14} /> Available for New Projects
             </div>
             
-            <div className="flex items-center gap-12 pt-8">
-              <div className="flex flex-col">
-                <span className="text-3xl font-bold">50+</span>
-                <span className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Completed Projects</span>
+            <h1 className="text-6xl lg:text-8xl font-bold leading-[1.1]">
+              Architecting <span className="tech-gradient">Digital</span> Excellence
+            </h1>
+            
+            <p className="text-xl text-muted-foreground max-w-xl leading-relaxed">
+              I'm <span className="text-foreground font-semibold">Moomin Sartaj</span>, an Android & Software Developer dedicated to building high-performance, scalable solutions for the modern era.
+            </p>
+            
+            <div className="flex flex-wrap gap-4 pt-4">
+              <Button asChild size="lg" className="rounded-full px-10 gap-2 h-16 text-lg font-bold shadow-xl shadow-primary/20">
+                <Link href="#portfolio">
+                  Launch Projects <ArrowRight size={20} />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="rounded-full px-10 border-primary/20 hover:bg-primary/5 h-16 text-lg font-bold">
+                <Link href="#contact">Get in Touch</Link>
+              </Button>
+            </div>
+
+            <div className="flex items-center gap-12 pt-10 border-t border-border/50">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-primary">
+                  <Code size={20} />
+                  <span className="text-3xl font-bold">Android</span>
+                </div>
+                <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Specialization</p>
               </div>
-              <div className="flex flex-col">
-                <span className="text-3xl font-bold">12+</span>
-                <span className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Happy Clients</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-secondary">
+                  <Terminal size={20} />
+                  <span className="text-3xl font-bold">Software</span>
+                </div>
+                <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Development</p>
               </div>
             </div>
           </div>
 
-          <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-white/10 shadow-2xl animate-fade-in delay-300 bg-muted">
-            {heroImg?.imageUrl ? (
-              <Image
-                src={heroImg.imageUrl}
-                alt={heroImg.description}
-                fill
-                className="object-cover"
-                priority
-                data-ai-hint={heroImg.imageHint}
-              />
-            ) : (
-              <div className="absolute inset-0 bg-muted flex items-center justify-center">
-                <ImageIcon size={48} className="text-muted-foreground opacity-20" />
+          <div className="relative group animate-fade-in delay-500">
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+            <div className="relative aspect-[4/5] lg:aspect-square rounded-[2rem] overflow-hidden border border-white/10 bg-card shadow-2xl">
+              {heroImg?.imageUrl ? (
+                <Image
+                  src={heroImg.imageUrl}
+                  alt={heroImg.description}
+                  fill
+                  className="object-cover transform group-hover:scale-105 transition-transform duration-1000"
+                  priority
+                  data-ai-hint={heroImg.imageHint}
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Terminal size={64} className="text-primary opacity-20" />
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
+              
+              <div className="absolute bottom-8 left-8 right-8 p-6 glass-card rounded-2xl">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+                    <Code size={24} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold">Currently Building</p>
+                    <p className="text-xs text-muted-foreground">Next-Gen Enterprise Solutions</p>
+                  </div>
+                </div>
               </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
+            </div>
           </div>
         </div>
       </div>
