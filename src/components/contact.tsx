@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2 } from "lucide-react";
+import { MapPin, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,31 +40,11 @@ export function Contact() {
             <div className="space-y-6">
               <div className="flex items-center gap-4 group">
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email me at</p>
-                  <p className="font-semibold">your.email@example.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-secondary-foreground transition-all">
-                  <Phone size={24} />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Call/WhatsApp</p>
-                  <p className="font-semibold">+1 (000) 000-0000</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                   <MapPin size={24} />
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Located in</p>
-                  <p className="font-semibold">City, Country (Available Globally)</p>
+                  <p className="font-semibold">Kulgam</p>
                 </div>
               </div>
             </div>
@@ -110,7 +90,7 @@ export function Contact() {
                       <Input id="phone" type="tel" placeholder="+1..." required className="bg-background/50" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="address">Address / Location</Label>
+                      <Label htmlFor="address">Your Location</Label>
                       <Input id="address" placeholder="City, Country" required className="bg-background/50" />
                     </div>
                   </div>

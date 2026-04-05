@@ -91,7 +91,7 @@ export function AboutMe() {
 
             <div className="grid grid-cols-2 gap-8 pt-8 border-t border-border/50">
               {[
-                { label: "Location", value: "Global / Remote" },
+                { label: "Location", value: "Kulgam" },
                 { label: "Education", value: "Computer Science" },
                 { label: "Language", value: "English, Proficient" },
                 { label: "Freelance", value: "Available" }
