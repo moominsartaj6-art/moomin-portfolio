@@ -42,7 +42,7 @@ export function Contact() {
     // Save to Firestore as a backup
     addDocumentNonBlocking(requestsRef, newRequest);
     
-    // Construct WhatsApp message exactly as requested
+    // Construct WhatsApp message with restricted fields
     const whatsappMessage = `Hello Moomin Sartaj,
 I have a project inquiry.
 
@@ -68,10 +68,10 @@ Village: ${village}`;
           <div className="space-y-8">
             <div className="space-y-4">
               <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-                Let's Build Something <span className="gradient-text">Exceptional</span>
+                Ready for <span className="gradient-text">Next-Gen</span> Projects?
               </h2>
               <p className="text-muted-foreground text-lg">
-                I'm ready to bring your ideas to life. Fill out this quick form and let's chat on WhatsApp.
+                Submit your details below and we can connect instantly on WhatsApp.
               </p>
             </div>
 
@@ -107,7 +107,7 @@ Village: ${village}`;
                   </div>
                   <h3 className="text-2xl font-bold">Redirecting...</h3>
                   <p className="text-muted-foreground">
-                    Please click "Send" on the WhatsApp window that just opened.
+                    Opening WhatsApp to send your inquiry.
                   </p>
                   <Button onClick={() => setSubmitted(false)} variant="outline" className="rounded-full">
                     Send Another Message
@@ -116,9 +116,9 @@ Village: ${village}`;
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
+                    <Label htmlFor="name">Name</Label>
                     <div className="relative">
-                      <Input id="name" name="name" placeholder="John Doe" required className="bg-background/50 pl-10 h-12 rounded-xl" />
+                      <Input id="name" name="name" placeholder="Your Name" required className="bg-background/50 pl-10 h-12 rounded-xl" />
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
                     </div>
                   </div>
@@ -132,9 +132,9 @@ Village: ${village}`;
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="village">Village / Address</Label>
+                    <Label htmlFor="village">Village</Label>
                     <div className="relative">
-                      <Input id="village" name="village" placeholder="Kulgam" required className="bg-background/50 pl-10 h-12 rounded-xl" />
+                      <Input id="village" name="village" placeholder="Village / Address" required className="bg-background/50 pl-10 h-12 rounded-xl" />
                       <Home className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
                     </div>
                   </div>

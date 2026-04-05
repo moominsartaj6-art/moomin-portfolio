@@ -3,39 +3,39 @@
   "placeholderImages": [
     {
       "id": "hero-landscape",
-      "description": "A high-tech futuristic workspace with neon blue and purple highlights",
-      "imageUrl": "https://picsum.photos/seed/tech1/1200/600",
-      "imageHint": "tech workspace"
+      "description": "A powerful high-end computer setup with multi-monitor display and neon lighting",
+      "imageUrl": "https://picsum.photos/seed/pc-setup/1200/600",
+      "imageHint": "gaming pc setup"
     },
     {
       "id": "profile",
-      "description": "Professional developer portrait style illustration",
-      "imageUrl": "https://picsum.photos/seed/dev/800/800",
-      "imageHint": "software developer"
+      "description": "Software developer working at a computer station",
+      "imageUrl": "https://picsum.photos/seed/programmer-desk/800/800",
+      "imageHint": "programmer desk"
     },
     {
       "id": "project-1",
-      "description": "Modern mobile application interface design",
-      "imageUrl": "https://picsum.photos/seed/app1/800/600",
-      "imageHint": "mobile app"
+      "description": "Close up of high-performance computer hardware and circuit boards",
+      "imageUrl": "https://picsum.photos/seed/hardware1/800/600",
+      "imageHint": "computer hardware"
     },
     {
       "id": "project-2",
-      "description": "Corporate website dashboard analytics",
-      "imageUrl": "https://picsum.photos/seed/web1/800/600",
-      "imageHint": "web dashboard"
+      "description": "Server room with glowing data lights and network cables",
+      "imageUrl": "https://picsum.photos/seed/server-rack/800/600",
+      "imageHint": "server rack"
     },
     {
       "id": "project-3",
-      "description": "Code editor showing complex software architecture",
-      "imageUrl": "https://picsum.photos/seed/code1/800/600",
-      "imageHint": "programming code"
+      "description": "Coding screen with complex software architecture and terminal",
+      "imageUrl": "https://picsum.photos/seed/coding-screen/800/600",
+      "imageHint": "coding screen"
     },
     {
       "id": "project-4",
-      "description": "Clean minimalist UI design kit",
-      "imageUrl": "https://picsum.photos/seed/ui1/800/600",
-      "imageHint": "ui design"
+      "description": "Modern workstation with minimalist computer peripherals",
+      "imageUrl": "https://picsum.photos/seed/workstation1/800/600",
+      "imageHint": "tech workstation"
     }
   ]
 }
